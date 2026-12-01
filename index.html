@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Date · Hillary &amp; Rubén · 27 de Diciembre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6e1024;
+    --burgundy-dark: #460715;
+    --burgundy-light: #8c1d35;
+    --cream: #fbf7f1;
+    --gold: #c9a227;
+    --gold-light: #ebd382;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--burgundy-dark);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--burgundy-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 12px;
+    min-height: 100vh;
+  }
+
+  .preview-bar {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 14px;
+    background: rgba(251, 247, 241, 0.96);
+    border: 1px solid var(--gold);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .preview-bar[hidden] {
+    display: none;
+  }
+
+  .preview-bar label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    font-weight: 500;
+  }
+
+  .preview-bar select {
+    flex: 1;
+    min-width: 210px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--burgundy-dark);
+    background: #fff;
+    border: 1px solid rgba(110, 16, 36, 0.35);
+    cursor: pointer;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.10), transparent 45%), var(--cream);
+    border: 1px solid var(--gold);
+    outline: 6px solid var(--burgundy);
+    outline-offset: -14px;
+    padding: 56px 34px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .card::before,
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .card::before { top: 26px; }
+  .card::after  { bottom: 26px; }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    font-weight: 500;
+  }
+
+  .ornament {
+    color: var(--gold);
+    font-size: 20px;
+    margin: 14px 0 10px;
+    letter-spacing: 0.3em;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--burgundy);
+    margin: 6px 0;
+  }
+
+  h1 .amp {
+    display: block;
+    font-style: italic;
+    font-size: 30px;
+    color: var(--gold);
+    margin: 6px 0;
+  }
+
+  .date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    letter-spacing: 0.18em;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  .weekday {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--burgundy-light);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .dedication {
+    margin: 24px auto 0;
+    max-width: 410px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--burgundy-dark);
+    padding: 0 6px;
+  }
+
+  .guest {
+    margin: 24px auto 0;
+    padding: 16px 18px;
+    border-top: 1px solid rgba(110, 16, 36, 0.25);
+    border-bottom: 1px solid rgba(110, 16, 36, 0.25);
+    max-width: 360px;
+  }
+
+  .guest .label {
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+  }
+
+  .guest .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--burgundy);
+    margin-top: 6px;
+    line-height: 1.25;
+  }
+
+  .guest .seats {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19.5px;
+    font-style: italic;
+    color: var(--burgundy-light);
+    margin-top: 8px;
+    line-height: 1.35;
+  }
+
+  .section {
+    margin-top: 30px;
+  }
+
+  .section h2 {
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .event {
+    background: rgba(110, 16, 36, 0.045);
+    border-left: 2px solid var(--gold);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  .event .time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--burgundy);
+    letter-spacing: 0.08em;
+  }
+
+  .event .place {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin-top: 2px;
+    color: var(--burgundy);
+    letter-spacing: 0.03em;
+  }
+
+  .event .addr {
+    font-size: 12px;
+    color: #6c5c50;
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+
+  .map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .maplink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    color: var(--burgundy);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 1px;
+    font-weight: 600;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .maplink:hover {
+    color: var(--gold);
+  }
+
+  .gift {
+    background: var(--burgundy);
+    color: #F3E7E9;
+    padding: 22px 20px;
+    margin-top: 30px;
+    border: 1px solid var(--gold);
+  }
+
+  .gift h2 {
+    color: var(--gold-light);
+    font-size: 10.5px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .gift p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #F3E7E9;
+  }
+
+  .accounts {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .acct {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    padding: 11px 12px;
+    position: relative;
+  }
+
+  .acct .bank {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    padding-right: 70px;
+  }
+
+  .acct .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin-top: 3px;
+    word-break: break-all;
+  }
+
+  .acct .meta {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .copy {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: transparent;
+    border: 1px solid rgba(201, 162, 39, 0.55);
+    color: var(--gold-light);
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 4px 7px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+  }
+
+  .copy:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+  }
+
+  .rsvp {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light));
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border: 1px solid var(--gold);
+    transition: 0.25s;
+  }
+
+  .rsvp:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+  }
+
+  .rsvp small {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    opacity: 0.85;
+    margin-top: 5px;
+    text-transform: none;
+    font-weight: 300;
+  }
+
+  .code {
+    margin-top: 16px;
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    color: #a08f7a;
+    text-transform: uppercase;
+  }
+
+  .foot {
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--burgundy-light);
+  }
+
+  .admin-trigger {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    z-index: 40;
+    background: rgba(74, 10, 24, 0.88);
+    color: var(--gold-light);
+    border: 1px solid rgba(201, 162, 39, 0.45);
+    padding: 7px 11px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    opacity: 0.72;
+    transition: 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  .admin-trigger[hidden] {
+    display: none;
+  }
+
+  .admin-trigger:hover {
+    opacity: 1;
+    background: var(--burgundy);
+    border-color: var(--gold);
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 4, 12, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal[hidden] {
+    display: none;
+  }
+
+  .sheet {
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    outline: 4px solid var(--burgundy);
+    outline-offset: -10px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 38px 28px 28px;
+    position: relative;
+    text-align: left;
+  }
+
+  .sheet.admin-sheet {
+    max-width: 740px;
+    padding: 34px 24px 26px;
+  }
+
+  .sheet h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--burgundy);
+    text-align: center;
+  }
+
+  .sheet .who {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--burgundy-light);
+    text-align: center;
+    margin: 4px 0 18px;
+  }
+
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--burgundy);
+    cursor: pointer;
+  }
+
+  .choice {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .choice label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(110, 16, 36, 0.3);
+    padding: 12px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    background: rgba(110, 16, 36, 0.04);
+    transition: 0.2s;
+  }
+
+  .choice input {
+    accent-color: var(--burgundy);
+    width: 16px;
+    height: 16px;
+  }
+
+  .choice label:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(201, 162, 39, 0.16);
+    font-weight: 500;
+  }
+
+  .f {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 14px;
+  }
+
+  .f select,
+  .f textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--burgundy-dark);
+    background: #fff;
+    border: 1px solid rgba(110, 16, 36, 0.3);
+    border-radius: 0;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .f textarea {
+    resize: vertical;
+  }
+
+  .send {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 6px;
+    background: var(--burgundy);
+    color: #fff;
+    border: 1px solid var(--gold);
+    font-family: inherit;
+    font-size: 11.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.25s;
+  }
+
+  .send:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+  }
+
+  .send:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .err {
+    color: #a01020;
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 1em;
+  }
+
+  .thanks {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .thanks .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--burgundy);
+  }
+
+  .thanks p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    margin-top: 10px;
+    color: var(--burgundy-light);
+    line-height: 1.5;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid rgba(110, 16, 36, 0.2);
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .tab-btn.active {
+    background: rgba(110, 16, 36, 0.07);
+    border-color: rgba(110, 16, 36, 0.25);
+    color: var(--burgundy);
+    font-weight: 500;
+  }
+
+  .tab-panel[hidden] {
+    display: none;
+  }
+
+  .admin-box {
+    background: rgba(110, 16, 36, 0.04);
+    border: 1px solid rgba(110, 16, 36, 0.18);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .admin-box label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .admin-input,
+  .admin-textarea {
+    width: 100%;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    border: 1px solid rgba(110, 16, 36, 0.3);
+    background: #fff;
+    color: var(--burgundy-dark);
+  }
+
+  .admin-textarea {
+    font-family: monospace;
+    font-size: 12px;
+    resize: vertical;
+  }
+
+  .admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .btn-sm {
+    padding: 9px 14px;
+    background: var(--burgundy);
+    color: #fff;
+    border: 1px solid var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+  }
+
+  .btn-sm:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+  }
+
+  .btn-sm.sec {
+    background: transparent;
+    color: var(--burgundy);
+    border-color: rgba(110, 16, 36, 0.35);
+  }
+
+  .btn-sm.sec:hover {
+    background: rgba(110, 16, 36, 0.08);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1px solid rgba(201, 162, 39, 0.5);
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+
+  .stat-card .lbl {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-top: 4px;
+  }
+
+  .tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(110, 16, 36, 0.2);
+    background: #fff;
+    max-height: 290px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(110, 16, 36, 0.12);
+    text-align: left;
+  }
+
+  th {
+    background: rgba(110, 16, 36, 0.07);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    position: sticky;
+    top: 0;
+  }
+
+  .badge-si {
+    background: rgba(24, 115, 64, 0.12);
+    color: #145a32;
+    padding: 2px 7px;
+    font-weight: 500;
+    font-size: 11px;
+  }
+
+  .badge-no {
+    background: rgba(160, 16, 32, 0.12);
+    color: #922b21;
+    padding: 2px 7px;
+    font-weight: 500;
+    font-size: 11px;
+  }
+
+  .badge-pend {
+    background: rgba(201, 162, 39, 0.18);
+    color: #7a5c00;
+    padding: 2px 7px;
+    font-weight: 500;
+    font-size: 11px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    border: 1px solid rgba(110, 16, 36, 0.3);
+    background: #fff;
+    color: var(--burgundy-dark);
+  }
+
+  .filter-bar input {
+    flex: 1;
+    min-width: 170px;
+  }
+
+  .link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(110, 16, 36, 0.12);
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .link-item:last-child {
+    border-bottom: none;
+  }
+
+  .link-info strong {
+    color: var(--burgundy);
+    display: block;
+    font-size: 13px;
+  }
+
+  .link-info span {
+    font-size: 11px;
+    color: #6c5c50;
+  }
+
+  .helper-note {
+    font-size: 11px;
+    color: #6c5c50;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 44px; }
+    .card { padding: 48px 22px 34px; }
+    .sheet.admin-sheet { padding: 32px 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="previewBar">
+  <label for="previewGuestSelect">👁 Probar tarjeta de:</label>
+  <select id="previewGuestSelect" aria-label="Seleccionar invitado para vista previa">
+    <option value="INV-049" selected>Félix Pérez (2 lugares · INV-049)</option>
+  </select>
+</div>
+
+<div class="card">
+  <div class="eyebrow">Save the Date</div>
+  <div class="ornament">✦ ❧ ✦</div>
+  <div class="eyebrow">Nos casamos</div>
+  <h1>Hillary<span class="amp">&amp;</span>Rubén</h1>
+  <div class="date">27 · Diciembre</div>
+  <div class="weekday">Domingo · 2026</div>
+
+  <p class="dedication">
+    “Después de tantos años caminando juntos, compartiendo sueños, aprendizajes y momentos inolvidables, ha llegado el día de celebrar el amor que hemos construido y dar el siguiente gran paso de nuestras vidas. Nada nos haría más felices que contar con tu presencia en este día tan especial para nosotros.”
+  </p>
+
+  <div class="guest">
+    <div class="label">Junto con su presencia</div>
+    <div class="name" id="guestName">Félix Pérez</div>
+    <div class="seats" id="guestSeats">Hemos reservado 2 lugares para ti</div>
+  </div>
+
+  <div class="section">
+    <h2>Programa</h2>
+    <div class="event">
+      <div class="time">3:00 PM</div>
+      <div class="place">Ceremonia Religiosa</div>
+      <div class="addr">Iglesia Nuestra Señora de la Caridad del Cobre<br>Av. Circunvalación del Sol c/calle Venus, Urb. Santa Paula, Baruta</div>
+      <div class="map-actions">
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Nuestra+Se%C3%B1ora+de+la+Caridad+del+Cobre+Santa+Paula+Caracas">Google Maps →</a>
+        <a class="maplink" target="_blank" rel="noopener" href="https://waze.com/ul?q=Iglesia%20Nuestra%20Senora%20de%20la%20Caridad%20del%20Cobre%20Santa+Paula%20Caracas&navigate=yes">Waze →</a>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="time">5:00 PM</div>
+      <div class="place">Recepción · Menta y Romero</div>
+      <div class="addr">Hotel Altamira Village, terraza<br>Av. Luis Roche con 5ta Transversal, Altamira, Caracas</div>
+      <div class="map-actions">
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Menta+y+Romero+Hotel+Altamira+Village+Caracas">Google Maps →</a>
+        <a class="maplink" target="_blank" rel="noopener" href="https://waze.com/ul?q=Hotel%20Altamira%20Village%20Caracas&navigate=yes">Waze →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="gift">
+    <h2>Tu presencia es nuestro mejor regalo</h2>
+    <p>“El mayor obsequio es celebrar este día rodeados de quienes más queremos. Si además deseas tener un detalle con nosotros para el inicio de nuestro hogar, lo recibiremos con inmensa gratitud y cariño.”</p>
+    <div class="accounts">
+      <div class="acct">
+        <button type="button" class="copy" data-copy="639449139">Copiar</button>
+        <div class="bank">Mercantil Panamá · Cuenta Digital · USD</div>
+        <div class="num">639449139</div>
+        <div class="meta">Titular: Hillary Marian Romero Paiva</div>
+      </div>
+      <div class="acct">
+        <button type="button" class="copy" data-copy="56110322644">Copiar</button>
+        <div class="bank">Facebank International · Cuenta Corriente · USD</div>
+        <div class="num">56110322644</div>
+        <div class="meta">Titular: Rubén Alejandro García González<br>ABA: 021502189 · SWIFT: FILCPR22<br>Facebank Int'l · 17 Road 2, Suite 600, Guaynabo, PR 00968-1787</div>
+      </div>
+      <div class="acct">
+        <button type="button" class="copy" data-copy="01340385831062381623">Copiar</button>
+        <div class="bank">Banesco · Cuenta Corriente · VES</div>
+        <div class="num">0134 0385 831 0623 81623</div>
+        <div class="meta">Titular: Rubén Alejandro García González</div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="rsvp" id="rsvpBtn">Confirmar asistencia<small id="rsvpNote">Toca y confirma antes del 10 de diciembre</small></button>
+  <div class="code" id="codeLine">Invitación · INV-049</div>
+  <div class="foot">Con amor, Hillary &amp; Rubén</div>
+</div>
+
+<button type="button" class="admin-trigger" id="adminOpenBtn" title="Gestión de Invitados y Excel">✦ Novios</button>
+
+<!-- ===== FORMULARIO RSVP ===== -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="closeBtn" type="button" aria-label="Cerrar">×</button>
+
+    <form id="rsvpForm" name="rsvp" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="rsvp">
+      <p hidden><label>No llenar: <input name="bot-field"></label></p>
+      <input type="hidden" name="codigo"   id="fCodigo">
+      <input type="hidden" name="invitado" id="fNombre">
+      <input type="hidden" name="cupos"    id="fCupos">
+      <input type="hidden" name="personas" id="fPersonas">
+
+      <h3 id="modalTitle">Confirmar asistencia</h3>
+      <div class="who" id="formWho"></div>
+
+      <div class="choice">
+        <label><input type="radio" name="asistencia" value="Sí" required> Sí, con gusto asistiré</label>
+        <label><input type="radio" name="asistencia" value="No"> No podré asistir</label>
+      </div>
+
+      <div id="yesFields" hidden>
+        <label class="f" id="personasWrap">¿Cuántas personas asistirán?
+          <select id="selPersonas"></select>
+        </label>
+        <label class="f">Nombres de quienes asistirán
+          <textarea name="nombres" rows="2" maxlength="300" placeholder="Ej: Ana y Luis"></textarea>
+        </label>
+      </div>
+
+      <label class="f">Mensaje para los novios (opcional)
+        <textarea name="mensaje" rows="3" maxlength="500"></textarea>
+      </label>
+
+      <button type="submit" class="send" id="sendBtn">Enviar confirmación</button>
+      <div class="err" id="err"></div>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <div class="big" id="thanksTitle">¡Gracias!</div>
+      <p id="thanksText"></p>
+      <button type="button" class="send" id="doneBtn" style="margin-top:22px">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANEL DE GESTIÓN PARA LOS NOVIOS ===== -->
+<div class="modal" id="adminModal" hidden>
+  <div class="sheet admin-sheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button class="close" id="adminCloseBtn" type="button" aria-label="Cerrar">×</button>
+    <h3 id="adminTitle">Panel de los Novios</h3>
+    <div class="who">Lista de invitados · Enlaces personalizados · Google Sheets</div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tabInvitados">1. Enlaces (64)</button>
+      <button type="button" class="tab-btn" data-tab="tabRespuestas">2. Confirmaciones</button>
+      <button type="button" class="tab-btn" data-tab="tabSheets">3. Conectar Google Sheet</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tab-panel" id="tabInvitados">
+      <div class="admin-box">
+        <label>Invitados precargados listos para enviar por WhatsApp</label>
+        <p class="helper-note" style="margin-top:2px;">Cada invitado ya tiene su tarjeta lista. Filtra por grupo o nombre y toca <strong>Enviar WA</strong> para abrir WhatsApp directamente con el mensaje personalizado, o <strong>Copiar</strong> para pegarlo donde prefieras.</p>
+        <div class="filter-bar" style="margin-top:10px;margin-bottom:0;">
+          <input type="search" id="searchGuestInput" placeholder="Buscar por nombre o código (ej. Félix, INV-049)...">
+          <select id="filterGroupSelect">
+            <option value="">Todos los grupos</option>
+          </select>
+          <button type="button" class="btn-sm sec" id="copyAllLinksBtn">Copiar todos los links</button>
+        </div>
+      </div>
+      <div id="generatedLinksWrap" class="tbl-wrap" style="max-height:270px;"></div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-panel" id="tabRespuestas" hidden>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="num" id="statAsisten">0</div><div class="lbl">Puestos Confirmados</div></div>
+        <div class="stat-card"><div class="num" id="statFamiliasSi">0</div><div class="lbl">Familias Asisten</div></div>
+        <div class="stat-card"><div class="num" id="statNo">0</div><div class="lbl">No Asisten</div></div>
+        <div class="stat-card"><div class="num" id="statPend">64</div><div class="lbl">Pendientes</div></div>
+      </div>
+
+      <div class="admin-row" style="margin-bottom:12px;">
+        <button type="button" class="btn-sm" id="exportCsvBtn">⬇ Descargar Excel (.CSV)</button>
+        <button type="button" class="btn-sm sec" id="syncFromSheetBtn">↻ Actualizar desde Google Sheet</button>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cód.</th>
+              <th>Invitado</th>
+              <th>Estado</th>
+              <th>Puestos</th>
+              <th>Asistentes / Mensaje</th>
+            </tr>
+          </thead>
+          <tbody id="responsesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-panel" id="tabSheets" hidden>
+      <div class="admin-box">
+        <label for="publicBaseUrlInput">Enlace base público de tu invitación (recomendado: tu link de Netlify)</label>
+        <input type="url" id="publicBaseUrlInput" class="admin-input" placeholder="https://tu-sitio.netlify.app">
+        <p class="helper-note">Si dejas tu enlace de Netlify aquí, todos los botones de <strong>Enviar WA</strong> y <strong>Copiar</strong> generarán enlaces con ese dominio público para que tus invitados no vean errores de Google Drive en el teléfono.</p>
+        <div class="admin-row">
+          <button type="button" class="btn-sm" id="savePublicBaseUrlBtn">Guardar enlace base</button>
+          <span id="baseUrlStatusText" class="helper-note" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <label for="scriptUrlInput">URL de Google Apps Script (Web App)</label>
+        <input type="url" id="scriptUrlInput" class="admin-input" placeholder="https://script.google.com/macros/s/XXXX/exec">
+        <div class="admin-row">
+          <button type="button" class="btn-sm" id="saveScriptUrlBtn">Guardar conexión</button>
+          <span id="sheetStatusText" class="helper-note" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <label>Código para Google Apps Script (Extensiones → Apps Script en tu Sheet)</label>
+        <div class="admin-row" style="margin-top:4px;margin-bottom:8px;">
+          <button type="button" class="btn-sm sec" id="copyGasCodeBtn">Copiar código para Google Apps Script</button>
+        </div>
+        <textarea id="gasCodeBox" class="admin-textarea" rows="8" readonly>function doGet(e) {
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('Save the Date · Hillary & Rubén · 27 de Diciembre')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function guardarRespuestaDesdeHtml(d) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Respuestas') || ss.getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Fecha', 'Código', 'Invitado', 'Asistencia', 'Cupos Reservados', 'Personas Confirmadas', 'Nombres Asistentes', 'Mensaje']);
+  }
+  sheet.appendRow([new Date().toLocaleString('es-VE'), d.codigo, d.invitado, d.asistencia, d.cupos, d.personas, d.nombres, d.mensaje]);
+  return 'OK';
+}</textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAS_CODE = "";
+const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbztTnoKyVhHRLDJdBPcTexA_FK2_Addc5lSlIck4iWmqp5MbX9UmM2WQVDUQ0AUGJOq8A/exec";
+const FECHA_LIMITE = "10 de diciembre";
+const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztTnoKyVhHRLDJdBPcTexA_FK2_Addc5lSlIck4iWmqp5MbX9UmM2WQVDUQ0AUGJOq8A/exec";
+const DEFAULT_PUBLIC_BASE_URL = "https://boisterous-paletas-372072.netlify.app";
+
+const INVITADOS_PRECARGADOS = [
+  { codigo: 'INV-001', grupo: 'Familia García', nombre: 'Ramón Mora y Reina García', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-002', grupo: 'Familia García', nombre: 'Nela García', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-003', grupo: 'Familia García', nombre: 'Johan Maceo y Yesmi Morales', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-004', grupo: 'Familia García', nombre: 'Gerardo Da Silva y Milagros García', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-005', grupo: 'Familia García', nombre: 'Gerimily Da Silva y Familia', cupos: 3, trato: 'ustedes' },
+  { codigo: 'INV-006', grupo: 'Familia García', nombre: 'Jessica García', cupos: 1, trato: 'ti' },
+
+  { codigo: 'INV-007', grupo: 'Familia González', nombre: 'Gisela González', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-008', grupo: 'Familia González', nombre: 'Néstor González', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-009', grupo: 'Familia González', nombre: 'Amanda', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-010', grupo: 'Familia González', nombre: 'Armando', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-011', grupo: 'Familia González', nombre: 'José González', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-012', grupo: 'Familia González', nombre: 'Elías González', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-013', grupo: 'Familia González', nombre: 'Isabel González', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-014', grupo: 'Familia González', nombre: 'José A. González y Familia', cupos: 3, trato: 'ustedes' },
+
+  { codigo: 'INV-015', grupo: 'Familia Nuclear', nombre: 'Rubén D. García y Beatriz González', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-016', grupo: 'Familia Nuclear', nombre: 'Rubén E. García y Sorelys Hernández', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-017', grupo: 'Familia Nuclear', nombre: 'Eva Paiva', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-018', grupo: 'Familia Nuclear', nombre: 'Radaniel Romero', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-019', grupo: 'Familia Nuclear', nombre: 'Sebastián Romero', cupos: 2, trato: 'ti' },
+
+  { codigo: 'INV-020', grupo: 'Familia Paiva', nombre: 'Rosa Paiva', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-021', grupo: 'Familia Paiva', nombre: 'Familia Chacoa Torres', cupos: 4, trato: 'ustedes' },
+  { codigo: 'INV-022', grupo: 'Familia Paiva', nombre: 'Alanis Torres', cupos: 1, trato: 'ti' },
+
+  { codigo: 'INV-023', grupo: 'Amigos Hillary', nombre: 'Luikleer Pérez', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-024', grupo: 'Amigos Hillary', nombre: 'Leidy Aguirre', cupos: 1, trato: 'ti' },
+
+  { codigo: 'INV-025', grupo: 'Amigos Rubén', nombre: 'Guillermo Apure y Valeria Lugo', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-026', grupo: 'Amigos Rubén', nombre: 'Miguel Chacón, Esther Mata y Fernando Chacón', cupos: 3, trato: 'ustedes' },
+  { codigo: 'INV-027', grupo: 'Amigos Rubén', nombre: 'Soiret Gómez y Rafael Quintana', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-028', grupo: 'Amigos Rubén', nombre: 'Nelson Morett', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-029', grupo: 'Amigos Rubén', nombre: 'Jesús Briceño y Mónica Suárez', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-030', grupo: 'Amigos Rubén', nombre: 'Luis Selle', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-031', grupo: 'Amigos Rubén', nombre: 'Diego Vielma', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-032', grupo: 'Amigos Rubén', nombre: 'Laura Pinto', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-033', grupo: 'Amigos Rubén', nombre: 'Isabela Silva', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-034', grupo: 'Amigos Rubén', nombre: 'Marianny Quintero', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-035', grupo: 'Amigos Rubén', nombre: 'Alejandra Reverón', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-036', grupo: 'Amigos Rubén', nombre: 'Cinthya Rondón', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-037', grupo: 'Amigos Rubén', nombre: 'Andrea Espinoza', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-038', grupo: 'Amigos Rubén', nombre: 'Andrés Alejandro Pardo', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-039', grupo: 'Amigos Rubén', nombre: 'Dairy Sandia', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-040', grupo: 'Amigos Rubén', nombre: 'Milagros Sarmiento', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-041', grupo: 'Amigos Rubén', nombre: 'Asdrúbal Moreno', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-042', grupo: 'Amigos Rubén', nombre: 'Anna Mercedes García', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-043', grupo: 'Amigos Rubén', nombre: 'Carolina Quintero', cupos: 1, trato: 'ti' },
+
+  { codigo: 'INV-044', grupo: 'Especialistas', nombre: 'Alejandro Lecuna y Ana Pereira', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-045', grupo: 'Especialistas', nombre: 'Marie E. Reverón y Víctor Campos', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-046', grupo: 'Especialistas', nombre: 'Andrés E. Pardo', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-047', grupo: 'Especialistas', nombre: 'Bárbara Capozzolo', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-048', grupo: 'Especialistas', nombre: 'Edgardo Alemán', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-049', grupo: 'Especialistas', nombre: 'Félix Pérez', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-050', grupo: 'Especialistas', nombre: 'Jorge Pérez', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-051', grupo: 'Especialistas', nombre: 'Francisco Millán', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-052', grupo: 'Especialistas', nombre: 'Familia Rivas Noguera', cupos: 2, trato: 'ustedes' },
+  { codigo: 'INV-053', grupo: 'Especialistas', nombre: 'Rosina Merola', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-054', grupo: 'Especialistas', nombre: 'Adriana Morales', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-055', grupo: 'Especialistas', nombre: 'Vanessa Jaimes', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-056', grupo: 'Especialistas', nombre: 'Lilian González', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-057', grupo: 'Especialistas', nombre: 'Héctor Peña', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-058', grupo: 'Especialistas', nombre: 'Jorge Gan', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-059', grupo: 'Especialistas', nombre: 'Melissa', cupos: 2, trato: 'ti' },
+
+  { codigo: 'INV-060', grupo: 'Familia Cazorla', nombre: 'Alexis Cazorla', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-061', grupo: 'Familia Cazorla', nombre: 'Jhofran Cazorla', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-062', grupo: 'Familia Cazorla', nombre: 'Jefferson Cazorla', cupos: 2, trato: 'ti' },
+  { codigo: 'INV-063', grupo: 'Familia Cazorla', nombre: 'Jessabel Nieto', cupos: 1, trato: 'ti' },
+  { codigo: 'INV-064', grupo: 'Familia Cazorla', nombre: 'Silvia Torrealba', cupos: 1, trato: 'ti' }
+];
+
+const q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+
+const DEFAULT_DEMO_GUEST = INVITADOS_PRECARGADOS.find(i => i.codigo === 'INV-049') || INVITADOS_PRECARGADOS[0];
+let invitadoActual = { ...DEFAULT_DEMO_GUEST };
+
+const modal = $('modal');
+const form = $('rsvpForm');
+const thanks = $('thanks');
+const yesFields = $('yesFields');
+const sel = $('selPersonas');
+const previewBar = $('previewBar');
+const previewSelect = $('previewGuestSelect');
+
+function poblarDesplegablePreview() {
+  if (!previewSelect) return;
+  previewSelect.innerHTML = '';
+  INVITADOS_PRECARGADOS.forEach(inv => {
+    const opt = document.createElement('option');
+    opt.value = inv.codigo;
+    opt.textContent = `${inv.nombre} (${inv.cupos} ${inv.cupos === 1 ? 'lugar' : 'lugares'} · ${inv.codigo})`;
+    previewSelect.appendChild(opt);
+  });
+  previewSelect.value = invitadoActual.codigo;
+}
+
+function renderizarTarjetaInvitado(inv) {
+  invitadoActual = { ...inv };
+  $('guestName').textContent = inv.nombre;
+  $('guestSeats').style.display = '';
+  $('guestSeats').textContent = `Hemos reservado ${inv.cupos} ${inv.cupos === 1 ? 'lugar' : 'lugares'} para ${inv.trato}`;
+  $('codeLine').textContent = 'Invitación · ' + inv.codigo;
+  $('rsvpNote').textContent = 'Toca y confirma antes del ' + FECHA_LIMITE;
+  $('formWho').textContent = inv.nombre;
+  $('fCodigo').value = inv.codigo;
+  $('fNombre').value = inv.nombre;
+  $('fCupos').value = inv.cupos;
+
+  sel.innerHTML = '';
+  const maxP = inv.cupos > 0 ? inv.cupos : 4;
+  for (let i = 1; i <= maxP; i++) {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = i;
+    sel.appendChild(o);
+  }
+  $('personasWrap').hidden = (maxP === 1);
+  sel.value = maxP;
+}
+
+function activarModoInvitado(inv) {
+  previewBar.hidden = true;
+  if ($('adminOpenBtn')) $('adminOpenBtn').hidden = true;
+  renderizarTarjetaInvitado(inv);
+}
+
+const codigoUrl = (GAS_CODE || q.get('c') || '').trim().toUpperCase();
+const encontrado = codigoUrl ? INVITADOS_PRECARGADOS.find(i => i.codigo === codigoUrl) : null;
+
+if (encontrado) {
+  activarModoInvitado(encontrado);
+} else if (q.get('n')) {
+  const cuposParam = parseInt(q.get('s') || '1', 10) || 1;
+  activarModoInvitado({
+    codigo: codigoUrl || 'INV-000',
+    grupo: 'Invitados',
+    nombre: q.get('n'),
+    cupos: cuposParam,
+    trato: q.get('t') === 'u' ? 'ustedes' : 'ti'
+  });
+} else {
+  previewBar.hidden = false;
+  if ($('adminOpenBtn')) $('adminOpenBtn').hidden = false;
+  poblarDesplegablePreview();
+  renderizarTarjetaInvitado(invitadoActual);
+}
+
+if (window.google && google.script && google.script.url) {
+  google.script.url.getLocation(function(loc) {
+    const cGas = (loc && loc.parameter && loc.parameter.c) ? String(loc.parameter.c).trim().toUpperCase() : '';
+    if (cGas) {
+      const invGas = INVITADOS_PRECARGADOS.find(i => i.codigo === cGas);
+      if (invGas) activarModoInvitado(invGas);
+    }
+    if (loc && loc.parameter && loc.parameter.admin === '1') {
+      abrirAdmin();
+    }
+  });
+}
+
+previewSelect.addEventListener('change', () => {
+  const seleccionado = INVITADOS_PRECARGADOS.find(i => i.codigo === previewSelect.value);
+  if (seleccionado) renderizarTarjetaInvitado(seleccionado);
+});
+
+/* ===== FORMULARIO RSVP Y CONEXIÓN GOOGLE SHEETS ===== */
+const STORAGE_URL_KEY = 'hr_wedding_gas_url_v2';
+const STORAGE_RESP_KEY = 'hr_wedding_responses_v2';
+const STORAGE_BASE_URL_KEY = 'hr_wedding_public_base_url';
+
+function getScriptUrl() {
+  try {
+    return (localStorage.getItem(STORAGE_URL_KEY) || GAS_EXEC_URL || DEFAULT_GOOGLE_SCRIPT_URL).trim();
+  } catch (e) {
+    return (GAS_EXEC_URL || DEFAULT_GOOGLE_SCRIPT_URL).trim();
+  }
+}
+
+function getLocalResponses() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_RESP_KEY) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalResponse(entry) {
+  try {
+    const list = getLocalResponses();
+    const idx = entry.codigo ? list.findIndex(r => r.codigo === entry.codigo) : -1;
+    if (idx >= 0) list[idx] = entry;
+    else list.unshift(entry);
+    localStorage.setItem(STORAGE_RESP_KEY, JSON.stringify(list));
+  } catch (e) {
+    // Ignorar errores de almacenamiento privado
+  }
+}
+
+function abrir() {
+  form.hidden = false;
+  thanks.hidden = true;
+  $('err').textContent = '';
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrar() {
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+$('rsvpBtn').addEventListener('click', abrir);
+$('closeBtn').addEventListener('click', cerrar);
+$('doneBtn').addEventListener('click', cerrar);
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!modal.hidden) cerrar();
+    if (!$('adminModal').hidden) cerrarAdmin();
+  }
+});
+
+form.querySelectorAll('input[name="asistencia"]').forEach(r =>
+  r.addEventListener('change', () => { yesFields.hidden = (form.asistencia.value !== 'Sí'); })
+);
+
+function mostrarGracias(asiste) {
+  form.hidden = true;
+  thanks.hidden = false;
+  if (asiste === 'Sí') {
+    $('thanksTitle').textContent = '¡Gracias por confirmar!';
+    $('thanksText').textContent = 'Nos hace mucha ilusión compartir este día con ' + (invitadoActual.trato === 'ustedes' ? 'ustedes' : 'contigo') + '. ¡Te esperamos!';
+  } else {
+    $('thanksTitle').textContent = 'Gracias por avisarnos';
+    $('thanksText').textContent = 'Lamentamos que no puedas acompañarnos. Te llevamos en el corazón.';
+  }
+}
+
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('err');
+  const btn = $('sendBtn');
+  err.textContent = '';
+
+  if (!form.asistencia.value) {
+    err.textContent = 'Por favor selecciona si asistirás o no.';
+    return;
+  }
+
+  const asiste = form.asistencia.value;
+  $('fPersonas').value = asiste === 'Sí' ? (invitadoActual.cupos === 1 ? 1 : sel.value) : 0;
+
+  const payload = {
+    fecha: new Date().toLocaleString('es-VE'),
+    codigo: invitadoActual.codigo,
+    invitado: invitadoActual.nombre,
+    asistencia: asiste,
+    cupos: invitadoActual.cupos,
+    personas: $('fPersonas').value,
+    nombres: form.nombres ? form.nombres.value.trim() : '',
+    mensaje: form.mensaje ? form.mensaje.value.trim() : ''
+  };
+
+  saveLocalResponse(payload);
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+
+  if (window.google && google.script && google.script.run) {
+    google.script.run
+      .withSuccessHandler(() => {
+        btn.disabled = false;
+        btn.textContent = 'Enviar confirmación';
+        mostrarGracias(asiste);
+      })
+      .withFailureHandler(() => {
+        btn.disabled = false;
+        btn.textContent = 'Enviar confirmación';
+        mostrarGracias(asiste);
+      })
+      .guardarRespuestaDesdeHtml(payload);
+    return;
+  }
+
+  const gasUrl = getScriptUrl();
+  try {
+    if (gasUrl) {
+      await fetch(gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(payload).toString()
+      });
+    } else if (location.protocol !== 'file:' && !location.hostname.includes('googleusercontent') && !location.hostname.includes('localhost')) {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).catch(() => {});
+    } else {
+      await new Promise(r => setTimeout(r, 450));
+    }
+    mostrarGracias(asiste);
+  } catch (e) {
+    mostrarGracias(asiste);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Enviar confirmación';
+  }
+});
+
+/* ===== COPIAR CUENTAS BANCARIAS Y TEXTOS ===== */
+function copiar(texto) {
+  const viejo = () => new Promise((ok, fail) => {
+    const t = document.createElement('textarea');
+    t.value = texto;
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.select();
+    try {
+      document.execCommand('copy') ? ok() : fail();
+    } catch (e) {
+      fail(e);
+    }
+    document.body.removeChild(t);
+  });
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(texto).catch(viejo);
+  }
+  return viejo();
+}
+
+document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', () => {
+    copiar(b.dataset.copy).then(() => {
+      const t = b.textContent;
+      b.textContent = '✓ Copiado';
+      setTimeout(() => { b.textContent = t; }, 1600);
+    }).catch(() => {
+      b.textContent = 'Error';
+    });
+  });
+});
+
+/* ===== PANEL DE GESTIÓN PARA LOS NOVIOS ===== */
+const adminModal = $('adminModal');
+
+function getBaseUrl() {
+  try {
+    const savedCustomBase = (localStorage.getItem(STORAGE_BASE_URL_KEY) || '').trim();
+    if (savedCustomBase) return savedCustomBase.replace(/\/+$/, '');
+  } catch (e) {
+    // Ignorar errores de almacenamiento
+  }
+  if (location.protocol !== 'file:' && !location.hostname.includes('googleusercontent') && !location.hostname.includes('script.google.com')) {
+    return (location.origin + location.pathname).replace(/\/index\.html$/i, '').replace(/\/+$/, '') || DEFAULT_PUBLIC_BASE_URL;
+  }
+  return DEFAULT_PUBLIC_BASE_URL;
+}
+
+function buildGuestUrl(inv) {
+  const base = getBaseUrl();
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}c=${encodeURIComponent(inv.codigo)}`;
+}
+
+function buildWhatsAppText(inv) {
+  const url = buildGuestUrl(inv);
+  const saludo = inv.trato === 'ustedes'
+    ? `¡Hola *${inv.nombre}*! Nos llena de alegría invitarlos a nuestra boda el *27 de diciembre de 2026*. Hemos reservado *${inv.cupos} ${inv.cupos === 1 ? 'lugar' : 'lugares'}* para ustedes.`
+    : `¡Hola *${inv.nombre}*! Nos llena de alegría invitarte a nuestra boda el *27 de diciembre de 2026*. Hemos reservado *${inv.cupos} ${inv.cupos === 1 ? 'lugar' : 'lugares'}* para ti.`;
+  return `${saludo}\n\nAquí tienes tu invitación y el botón para confirmar asistencia:\n${url}\n\nCon cariño,\nHillary & Rubén 💍`;
+}
+
+function poblarFiltrosGrupos() {
+  const selGrupo = $('filterGroupSelect');
+  if (selGrupo.options.length > 1) return;
+  const grupos = [...new Set(INVITADOS_PRECARGADOS.map(i => i.grupo))];
+  grupos.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g;
+    opt.textContent = g;
+    selGrupo.appendChild(opt);
+  });
+}
+
+function renderEnlacesInvitados() {
+  const wrap = $('generatedLinksWrap');
+  const term = ($('searchGuestInput').value || '').toLowerCase().trim();
+  const grupo = $('filterGroupSelect').value;
+
+  const filtrados = INVITADOS_PRECARGADOS.filter(inv => {
+    const matchGrupo = !grupo || inv.grupo === grupo;
+    const matchTexto = !term || inv.nombre.toLowerCase().includes(term) || inv.codigo.toLowerCase().includes(term);
+    return matchGrupo && matchTexto;
+  });
+
+  if (!filtrados.length) {
+    wrap.innerHTML = '<div style="padding:14px;text-align:center;color:#7a6a55;">No se encontraron invitados con ese filtro.</div>';
+    return;
+  }
+
+  wrap.innerHTML = filtrados.map(inv => {
+    const url = buildGuestUrl(inv);
+    const waText = encodeURIComponent(buildWhatsAppText(inv));
+    return `<div class="link-item">
+      <div class="link-info">
+        <strong>${inv.codigo} · ${inv.nombre}</strong>
+        <span>${inv.grupo} · ${inv.cupos} ${inv.cupos === 1 ? 'lugar' : 'lugares'}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <a class="btn-sm sec" href="${url}" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 8px;">Ver</a>
+        <a class="btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 8px;">Enviar WA</a>
+        <button type="button" class="btn-sm sec copy-guest-btn" data-code="${inv.codigo}" style="padding:6px 8px;">Copiar</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  wrap.querySelectorAll('.copy-guest-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inv = INVITADOS_PRECARGADOS.find(x => x.codigo === btn.dataset.code);
+      if (!inv) return;
+      copiar(buildWhatsAppText(inv)).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Listo';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  });
+}
+
+function renderRespuestasTable(remoteRows) {
+  const local = getLocalResponses();
+  const map = new Map();
+  local.forEach(r => map.set(r.codigo || r.invitado, r));
+  if (Array.isArray(remoteRows)) {
+    remoteRows.forEach(r => { if (r.codigo || r.invitado) map.set(r.codigo || r.invitado, r); });
+  }
+
+  let puestosSi = 0, familiasSi = 0, familiasNo = 0, pendientes = 0;
+
+  const rowsHtml = INVITADOS_PRECARGADOS.map(inv => {
+    const resp = map.get(inv.codigo);
+    if (!resp) {
+      pendientes++;
+      return `<tr>
+        <td><strong>${inv.codigo}</strong></td>
+        <td>${inv.nombre}<br><span style="font-size:10.5px;color:#7a6a55;">${inv.grupo}</span></td>
+        <td><span class="badge-pend">Pendiente</span></td>
+        <td>0 / ${inv.cupos}</td>
+        <td style="color:#8c7b6b;">—</td>
+      </tr>`;
+    }
+    const esSi = resp.asistencia === 'Sí';
+    if (esSi) {
+      familiasSi++;
+      puestosSi += parseInt(resp.personas || inv.cupos || 0, 10);
+    } else {
+      familiasNo++;
+    }
+    return `<tr>
+      <td><strong>${inv.codigo}</strong></td>
+      <td>${inv.nombre}<br><span style="font-size:10.5px;color:#7a6a55;">${inv.grupo}</span></td>
+      <td><span class="${esSi ? 'badge-si' : 'badge-no'}">${resp.asistencia}</span></td>
+      <td>${esSi ? resp.personas : 0} / ${inv.cupos}</td>
+      <td>${resp.nombres ? '<strong>Asisten:</strong> ' + resp.nombres + '<br>' : ''}${resp.mensaje ? '<em>“' + resp.mensaje + '”</em>' : ''}</td>
+    </tr>`;
+  }).join('');
+
+  $('statAsisten').textContent = puestosSi;
+  $('statFamiliasSi').textContent = familiasSi;
+  $('statNo').textContent = familiasNo;
+  $('statPend').textContent = pendientes;
+  $('responsesTbody').innerHTML = rowsHtml;
+}
+
+function abrirAdmin() {
+  poblarFiltrosGrupos();
+  try {
+    $('publicBaseUrlInput').value = localStorage.getItem(STORAGE_BASE_URL_KEY) || '';
+  } catch (e) {
+    $('publicBaseUrlInput').value = '';
+  }
+  $('baseUrlStatusText').textContent = 'Base activa: ' + getBaseUrl();
+  $('scriptUrlInput').value = getScriptUrl();
+  $('sheetStatusText').textContent = getScriptUrl() ? '✓ Google Sheet conectado' : 'Sin URL conectada aún';
+  renderEnlacesInvitados();
+  renderRespuestasTable();
+  adminModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarAdmin() {
+  adminModal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+$('adminOpenBtn').addEventListener('click', abrirAdmin);
+$('adminCloseBtn').addEventListener('click', cerrarAdmin);
+adminModal.addEventListener('click', e => { if (e.target === adminModal) cerrarAdmin(); });
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => { p.hidden = true; });
+    btn.classList.add('active');
+    $(btn.dataset.tab).hidden = false;
+  });
+});
+
+$('searchGuestInput').addEventListener('input', renderEnlacesInvitados);
+$('filterGroupSelect').addEventListener('change', renderEnlacesInvitados);
+
+$('copyAllLinksBtn').addEventListener('click', () => {
+  const all = INVITADOS_PRECARGADOS.map(inv => `${inv.codigo} | ${inv.nombre} (${inv.cupos} lugares): ${buildGuestUrl(inv)}`).join('\n');
+  copiar(all).then(() => {
+    const t = $('copyAllLinksBtn').textContent;
+    $('copyAllLinksBtn').textContent = '✓ 64 links copiados';
+    setTimeout(() => { $('copyAllLinksBtn').textContent = t; }, 1800);
+  });
+});
+
+$('savePublicBaseUrlBtn').addEventListener('click', () => {
+  const val = $('publicBaseUrlInput').value.trim();
+  try {
+    if (val) localStorage.setItem(STORAGE_BASE_URL_KEY, val);
+    else localStorage.removeItem(STORAGE_BASE_URL_KEY);
+  } catch (e) {
+    // Ignorar errores de almacenamiento
+  }
+  $('baseUrlStatusText').textContent = 'Base activa: ' + getBaseUrl();
+  renderEnlacesInvitados();
+});
+
+$('saveScriptUrlBtn').addEventListener('click', () => {
+  const val = $('scriptUrlInput').value.trim();
+  try {
+    localStorage.setItem(STORAGE_URL_KEY, val);
+  } catch (e) {
+    // Ignorar errores de almacenamiento
+  }
+  $('sheetStatusText').textContent = val ? '✓ URL guardada correctamente' : 'URL eliminada';
+});
+
+$('copyGasCodeBtn').addEventListener('click', () => {
+  copiar($('gasCodeBox').value).then(() => {
+    const t = $('copyGasCodeBtn').textContent;
+    $('copyGasCodeBtn').textContent = '✓ Código copiado';
+    setTimeout(() => { $('copyGasCodeBtn').textContent = t; }, 1600);
+  });
+});
+
+$('syncFromSheetBtn').addEventListener('click', async () => {
+  const gasUrl = getScriptUrl();
+  if (!gasUrl) {
+    $('sheetStatusText').textContent = 'Pega primero tu URL de Google Apps Script en la pestaña 3.';
+    return;
+  }
+  const btn = $('syncFromSheetBtn');
+  btn.textContent = 'Sincronizando…';
+  try {
+    const res = await fetch(gasUrl);
+    const data = await res.json();
+    if (Array.isArray(data)) renderRespuestasTable(data);
+  } catch (e) {
+    renderRespuestasTable();
+  } finally {
+    btn.textContent = '↻ Actualizar desde Google Sheet';
+  }
+});
+
+$('exportCsvBtn').addEventListener('click', () => {
+  const local = getLocalResponses();
+  const map = new Map();
+  local.forEach(r => map.set(r.codigo, r));
+
+  const headers = ['Código', 'Grupo', 'Invitado', 'Cupos Reservados', 'Asistencia', 'Personas Confirmadas', 'Nombres Asistentes', 'Mensaje', 'Fecha Respuesta'];
+  const csvRows = [headers.join(';')];
+
+  INVITADOS_PRECARGADOS.forEach(inv => {
+    const r = map.get(inv.codigo);
+    const row = [
+      inv.codigo,
+      inv.grupo,
+      inv.nombre,
+      inv.cupos,
+      r ? r.asistencia : 'Pendiente',
+      r ? (r.asistencia === 'Sí' ? r.personas : 0) : 0,
+      r ? (r.nombres || '') : '',
+      r ? (r.mensaje || '') : '',
+      r ? (r.fecha || '') : ''
+    ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+    csvRows.push(row.join(';'));
+  });
+
+  const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Confirmaciones_Boda_Hillary_y_Ruben.csv';
+  a.click();
+});
+
+if (q.get('admin') === '1') abrirAdmin();
+</script>
+</body>
+</html>
